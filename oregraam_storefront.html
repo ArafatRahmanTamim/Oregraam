@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orégraam — Your Trust, Our Truth | খাঁটি গুড়, মধু ও অর্গানিক বাজার</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#146C2E',
+            forestDark: '#0D4A1F',
+            leaf: '#7CB342',
+            leafLight: '#EBF5DF',
+          },
+          fontFamily: {
+            sans: ['"Hind Siliguri"', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom range slider styling for crisp brand consistency */
+    input[type="range"].brand-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #dce8d0;
+      outline: none;
+    }
+    input[type="range"].brand-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #146C2E;
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+    .drawer-backdrop {
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(2px);
+    }
+  </style>
+</head>
+<body class="bg-[#F6F8F5] text-slate-800 antialiased overflow-x-hidden">
+  <!-- Top Utility Announcement Bar -->
+  <div class="bg-forestDark text-white text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 font-medium">
+          <span class="w-2 h-2 rounded-full bg-leaf animate-pulse"></span>
+          <span data-i18n="topPromo">অফার: ১ কেজি গুড় ৳৪৭৫ (রেগুলার ৳৬৫০) | ২ কেজি+ ৳৪৬০/কেজি</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button id="openCourierBtnTop" class="underline hover:text-leaf transition cursor-pointer" data-i18n="courierRatesBtn">
+          কুরিয়ার চার্জ ক্যালকুলেটর
+        </button>
+        <span class="hidden sm:inline text-white/40">|</span>
+        <a href="tel:01311161446" class="hover:text-leaf font-medium">01311-161446</a>
+        <button id="langToggle" class="bg-white/15 hover:bg-white/25 text-white px-2.5 py-0.5 rounded-full text-xs font-semibold transition cursor-pointer">
+          EN / বাং
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Main Header (Logo + Search + Utility Actions) -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3 lg:gap-6">
+      <!-- Brand Logo -->
+      <a href="#" id="resetHomeBtn" class="flex items-center gap-2.5 shrink-0 group">
+        <svg class="w-11 h-11 sm:w-12 sm:h-12 transition-transform group-hover:scale-105" viewBox="0 0 100 100" fill="none" aria-label="Orégraam Logo">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7CB342" />
+              <stop offset="100%" stop-color="#146C2E" />
+            </linearGradient>
+          </defs>
+          <circle cx="48" cy="54" r="34" stroke="url(#ringGrad)" stroke-width="9" fill="#FFFFFF" />
+          <path d="M22 63 Q48 48 74 62 L74 74 Q48 84 22 74 Z" fill="#7CB342" opacity="0.85" />
+          <path d="M26 69 Q48 58 70 69" stroke="#146C2E" stroke-width="2.5" fill="none" />
+          <circle cx="42" cy="43" r="10" fill="#FACC15" />
+          <circle cx="59" cy="54" r="8" fill="#146C2E" />
+          <rect x="57.5" y="57" width="3" height="11" fill="#146C2E" />
+          <path d="M72 28 C84 14, 94 18, 86 34 C79 44, 72 38, 72 28 Z" fill="#7CB342" />
+          <path d="M77 44 C90 36, 95 45, 84 55 C76 60, 73 51, 77 44 Z" fill="#146C2E" />
+        </svg>
+        <div class="leading-tight">
+          <div class="text-xl sm:text-2xl font-extrabold tracking-tight text-forest">Orégraam</div>
+          <div class="text-[10px] sm:text-[11px] font-medium text-slate-500">Your Trust • Our Truth</div>
+        </div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="flex-1 max-w-2xl hidden md:flex items-center">
+        <div class="relative w-full flex">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="পাটালি গুড়, ঝোলা গুড়, মধু খুঁজুন..."
+            class="w-full rounded-l-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm focus:bg-white focus:border-forest focus:outline-none"
+          />
+          <button
+            id="searchBtn"
+            class="bg-forest hover:bg-forestDark text-white px-5 rounded-r-xl text-sm font-semibold transition cursor-pointer"
+            data-i18n="searchBtn"
+          >
+            খুঁজুন
+          </button>
+        </div>
+      </div>
+
+      <!-- Header Utility Actions -->
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <button id="trackOrderBtn" class="hidden sm:flex flex-col items-center px-2.5 py-1.5 rounded-lg hover:bg-leafLight text-slate-700 transition cursor-pointer">
+          <svg class="w-5 h-5 text-forest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+          <span class="text-[11px] font-medium" data-i18n="trackOrder">ট্র্যাক অর্ডার</span>
+        </button>
+
+        <button id="wishlistBtn" class="relative flex flex-col items-center px-2.5 py-1.5 rounded-lg hover:bg-leafLight text-slate-700 transition cursor-pointer">
+          <svg class="w-5 h-5 text-forest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          <span class="text-[11px] font-medium" data-i18n="wishlist">উইশলিস্ট</span>
+          <span id="wishlistCount" class="absolute top-0.5 right-1 bg-leaf text-white text-[10px] font-bold px-1.5 rounded-full">0</span>
+        </button>
+
+        <button id="openCartBtn" class="relative flex items-center gap-2 bg-forest hover:bg-forestDark text-white px-3.5 py-2 rounded-xl font-semibold text-sm transition shadow-sm cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <span class="hidden sm:inline" data-i18n="cart">কার্ট</span>
+          <span id="cartCountBadge" class="bg-white text-forest text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="flex">
+        <input
+          id="mobileSearchInput"
+          type="text"
+          placeholder="পাটালি গুড়, ঝোলা গুড়, মধু খুঁজুন..."
+          class="w-full rounded-l-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm focus:bg-white focus:border-forest focus:outline-none"
+        />
+        <button id="mobileSearchBtn" class="bg-forest text-white px-4 rounded-r-xl text-sm font-semibold cursor-pointer">
+          <span data-i18n="searchBtn">খুঁজুন</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal Category Navigation Bar -->
+    <nav class="bg-forest text-white overflow-x-auto">
+      <div id="categoryNav" class="max-w-7xl mx-auto px-4 flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium whitespace-nowrap py-2">
+        <!-- Populated by JS -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Storefront Container -->
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <!-- Breadcrumb + Hero Offer Banner -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm text-slate-600 mb-4">
+      <div class="flex items-center gap-2">
+        <a href="#" class="hover:text-forest font-medium" data-i18n="home">হোম</a>
+        <span>/</span>
+        <span class="text-forest font-semibold" id="breadcrumbCategory" data-i18n="shopAll">সব পণ্য</span>
+      </div>
+      <div class="text-xs text-slate-500">
+        <span data-i18n="showingText">দেখানো হচ্ছে</span> <strong id="resultCount" class="text-slate-800">0</strong> <span data-i18n="productsUnit">টি পণ্য</span>
+      </div>
+    </div>
+
+    <!-- Compact Offer Strip -->
+    <section class="bg-gradient-to-r from-forest via-forestDark to-forest text-white rounded-2xl p-5 sm:p-6 mb-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="space-y-1.5">
+        <span class="inline-block bg-leaf text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide" data-i18n="limitedOffer">
+          সীমিত সময়ের বিশেষ অফার
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="heroTitle">
+          খাঁটি পাটালি, ঝোলা ও দানাদার গুড় — সরাসরি উৎপাদক থেকে
+        </h1>
+        <p class="text-sm text-white/90 max-w-2xl" data-i18n="heroDesc">
+          ১ কেজি অফার মূল্য ৳৪৭৫ (রেগুলার ৳৬৫০) • ২ কেজি বা তার বেশি প্রতি কেজি ৳৪৬০ • ৩ কেজি অর্ডারে বিশেষ কুরিয়ার ছাড়।
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <button id="openCourierBtnHero" class="bg-white text-forest hover:bg-leafLight font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer" data-i18n="calcCourierBtn">
+          কুরিয়ার চার্জ হিসাব করুন
+        </button>
+        <a id="heroWhatsappLink" target="_blank" rel="noopener" class="bg-leaf hover:bg-[#689F38] text-white font-bold text-sm px-4 py-2.5 rounded-xl transition">
+          WhatsApp অর্ডার
+        </a>
+      </div>
+    </section>
+
+    <!-- Storefront Grid: Left Filter Sidebar + Right Product Catalog -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Mobile Filter Toggle -->
+      <div class="lg:hidden flex items-center justify-between bg-white p-3 rounded-xl border border-slate-200">
+        <button id="mobileFilterToggle" class="flex items-center gap-2 text-sm font-semibold text-forest cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+          <span data-i18n="filters">ফিল্টারসমূহ</span>
+        </button>
+        <button id="clearFiltersBtnMobile" class="text-xs text-rose-600 font-semibold cursor-pointer" data-i18n="resetFilters">রিসেট</button>
+      </div>
+
+      <!-- Left Sidebar -->
+      <aside id="filterSidebar" class="hidden lg:block lg:col-span-3 space-y-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 class="font-bold text-slate-900 text-base" data-i18n="productFlag">PRODUCT FLAG</h2>
+          <button id="clearFiltersBtn" class="text-xs font-semibold text-forest hover:underline cursor-pointer" data-i18n="resetFilters">সব রিসেট</button>
+        </div>
+
+        <!-- Product Flag Checkboxes -->
+        <div id="flagFilters" class="space-y-2.5 text-sm">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Price Range Slider -->
+        <div class="border-t border-slate-100 pt-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-bold text-slate-900 text-sm" data-i18n="priceRange">PRICE RANGE</h3>
+            <span id="priceRangeLabel" class="text-xs font-bold text-forest">৳0 - ৳3,000</span>
+          </div>
+          <input id="priceRangeSlider" type="range" min="300" max="3000" step="50" value="3000" class="w-full brand-slider" />
+          <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+            <span>৳300</span>
+            <span>৳1,500</span>
+            <span>৳3,000</span>
+          </div>
+        </div>
+
+        <!-- Brands Filter -->
+        <div class="border-t border-slate-100 pt-4">
+          <h3 class="font-bold text-slate-900 text-sm mb-2.5" data-i18n="brands">BRANDS</h3>
+          <div id="brandFilters" class="space-y-2 text-sm">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Quick Courier Summary Box -->
+        <div class="border-t border-slate-100 pt-4">
+          <div class="bg-leafLight border border-leaf/30 rounded-xl p-3.5 text-xs space-y-1.5">
+            <div class="font-bold text-forest text-sm" data-i18n="courierQuickTitle">কুরিয়ার চার্জ (সংক্ষেপ)</div>
+            <p class="text-slate-700"><strong data-i18n="homeDelShort">হোম:</strong> ঢাকা ৳৬০ (৩ কেজি ৳৪০, +৳১৫/কেজি) | বাইরে ৳৯০ (৩ কেজি ৳৬০, +৳১৫/কেজি)</p>
+            <p class="text-slate-700"><strong data-i18n="pointDelShort">পয়েন্ট:</strong> ঢাকা ৳৫০ (৩ কেজি ৳৩০, +৳১০/কেজি) | বাইরে ৳৮০ (৩ কেজি ৳৫০, +৳১০/কেজি)</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Product Area -->
+      <section class="lg:col-span-9 space-y-4">
+        <!-- Sort Bar -->
+        <div class="bg-white px-4 py-3 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div id="activeFilterChips" class="flex flex-wrap items-center gap-2 text-xs"></div>
+          <div class="flex items-center gap-2 ml-auto">
+            <label for="sortSelect" class="text-xs sm:text-sm font-medium text-slate-600" data-i18n="sortBy">Sort By:</label>
+            <select id="sortSelect" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-800 focus:border-forest focus:outline-none">
+              <option value="default" data-i18n="sortDefault">Default Sorting</option>
+              <option value="price-asc" data-i18n="sortLowHigh">Price: Low to High</option>
+              <option value="price-desc" data-i18n="sortHighLow">Price: High to Low</option>
+              <option value="discount" data-i18n="sortOffer">Best Offer</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 4-Column Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+          <p class="text-lg font-bold text-slate-800" data-i18n="noProducts">কোনো পণ্য পাওয়া যায়নি</p>
+          <p class="text-sm text-slate-500" data-i18n="noProductsHint">অনুগ্রহ করে ফিল্টার বা সার্চ কিওয়ার্ড পরিবর্তন করুন।</p>
+          <button id="emptyResetBtn" class="bg-forest text-white px-5 py-2 rounded-xl text-sm font-semibold cursor-pointer" data-i18n="resetFilters">সব রিসেট করুন</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-forestDark text-white mt-14 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-white/15 pb-8">
+      <div class="space-y-2.5">
+        <div class="text-2xl font-extrabold text-white">Orégraam</div>
+        <p class="text-sm text-white/80" data-i18n="footerTagline">
+          বিশুদ্ধ কাঁচামাল, স্বাস্থ্যসম্মত প্যাকেজিং ও গুণগত মানে কোনো আপস নয়। Your Trust — Our Truth.
+        </p>
+        <p class="text-xs text-leaf font-semibold">@oregraam</p>
+      </div>
+      <div class="space-y-2 text-sm">
+        <h4 class="font-bold text-leaf uppercase tracking-wide text-xs" data-i18n="contactHeading">যোগাযোগ ও ঠিকানা</h4>
+        <p>📍 R-04, B-F, Mirpur-1, Dhaka-1216</p>
+        <p>📞 <a href="tel:01311161446" class="underline hover:text-leaf">01311-161446</a></p>
+        <p>💬 <a id="footerWhatsappLink" target="_blank" rel="noopener" class="underline hover:text-leaf">WhatsApp Direct Order</a></p>
+      </div>
+      <div class="space-y-2 text-sm">
+        <h4 class="font-bold text-leaf uppercase tracking-wide text-xs" data-i18n="qualityNoteHeading">মূল্য ও মানের অঙ্গীকার</h4>
+        <p class="text-white/80 text-xs leading-relaxed" data-i18n="qualityNote">
+          বিশুদ্ধ কাঁচামাল, প্যাকেজিং ও যাতায়াতের খরচের ওপর ভিত্তি করে দাম কমবেশি হতে পারে; তবে গুণগত মানের ক্ষেত্রে কোনো আপস করা হয় না।
+        </p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-white/70 gap-2">
+      <span>© <span id="yearSpan"></span> Orégraam. All rights reserved.</span>
+      <span>GitHub Pages Ready Static Storefront</span>
+    </div>
+  </footer>
+
+  <!-- Slide-out Cart Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="drawer-backdrop absolute inset-0"></div>
+    <div class="relative ml-auto h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-forest text-white">
+        <h3 class="font-bold text-lg" data-i18n="yourCart">আপনার কার্ট</h3>
+        <button id="closeCartBtn" class="p-1.5 rounded-lg hover:bg-white/15 cursor-pointer" aria-label="Close cart">✕</button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <!-- Delivery Calculator inside Cart -->
+      <div class="border-t border-slate-200 bg-slate-50 p-4 space-y-3 text-sm">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="zoneLabel">এলাকা</label>
+            <select id="cartZone" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium">
+              <option value="dhaka">ঢাকার ভেতরে (Inside Dhaka)</option>
+              <option value="outside">ঢাকার বাইরে (Outside Dhaka)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="modeLabel">ডেলিভারি মাধ্যম</label>
+            <select id="cartMode" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium">
+              <option value="home">হোম ডেলিভারি (Home)</option>
+              <option value="point">পয়েন্ট / ব্রাঞ্চ (Point)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-1 text-xs sm:text-sm">
+          <div class="flex justify-between">
+            <span class="text-slate-600" data-i18n="subtotalLabel">সাবটোটাল</span>
+            <span id="cartSubtotal" class="font-bold text-slate-900">৳0</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-600" data-i18n="courierLabel">কুরিয়ার চার্জ</span>
+            <span id="cartCourierFee" class="font-bold text-forest">৳0</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold border-t border-slate-200 pt-2">
+            <span data-i18n="totalLabel">সর্বমোট</span>
+            <span id="cartGrandTotal" class="text-forest">৳0</span>
+          </div>
+        </div>
+
+        <a id="whatsappCheckoutBtn" target="_blank" rel="noopener" class="block w-full text-center bg-leaf hover:bg-[#689F38] text-white font-bold py-3 rounded-xl transition shadow-sm">
+          WhatsApp-এ অর্ডার কনফার্ম করুন
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Courier Calculator Modal -->
+  <div id="courierModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="courierBackdrop" class="drawer-backdrop absolute inset-0"></div>
+    <div class="relative bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-bold text-lg text-forest" data-i18n="courierModalTitle">কুরিয়ার চার্জ ক্যালকুলেটর</h3>
+        <button id="closeCourierBtn" class="text-slate-500 hover:text-slate-800 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="weightKg">ওজন (কেজি)</label>
+          <input id="calcWeight" type="number" min="0.5" max="50" step="0.5" value="3" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-semibold" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="zoneLabel">এলাকা</label>
+          <select id="calcZone" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-medium">
+            <option value="dhaka">ঢাকার ভেতরে</option>
+            <option value="outside">ঢাকার বাইরে</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="modeLabel">ডেলিভারি মাধ্যম</label>
+          <select id="calcMode" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-medium">
+            <option value="home">হোম ডেলিভারি</option>
+            <option value="point">পয়েন্ট / ব্রাঞ্চ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bg-leafLight border border-leaf/30 rounded-xl p-4 flex items-center justify-between">
+        <div>
+          <div class="text-xs text-slate-600" data-i18n="estimatedCharge">আনুমানিক কুরিয়ার চার্জ</div>
+          <div id="calcBreakdown" class="text-xs text-forest font-medium mt-0.5"></div>
+        </div>
+        <div id="calcResult" class="text-2xl font-extrabold text-forest">৳40</div>
+      </div>
+
+      <div class="text-xs text-slate-500 space-y-1">
+        <p>• হোম ডেলিভারি: ঢাকা ১/২ কেজি ৳৬০ (৩ কেজি অফারে ৳৪০, পরবর্তী +৳১৫/কেজি) | বাইরে ৳৯০ (৩ কেজি অফারে ৳৬০, পরবর্তী +৳১৫/কেজি)</p>
+        <p>• পয়েন্ট ডেলিভারি: ঢাকা ১/২ কেজি ৳৫০ (৩ কেজি অফারে ৳৩০, পরবর্তী +৳১০/কেজি) | বাইরে ৳৮০ (৩ কেজি অফারে ৳৫০, পরবর্তী +৳১০/কেজি)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Toast / Track Order Modal -->
+  <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="infoBackdrop" class="drawer-backdrop absolute inset-0"></div>
+    <div class="relative bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="infoModalTitle" class="font-bold text-lg text-forest">Track Order</h3>
+        <button id="closeInfoBtn" class="text-slate-500 hover:text-slate-800 font-bold cursor-pointer">✕</button>
+      </div>
+      <p id="infoModalBody" class="text-sm text-slate-600 leading-relaxed"></p>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Catalog Data (Oregraam Pricing & Categories)
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 'all', bn: 'সব পণ্য', en: 'All Products' },
+      { id: 'gurr', bn: 'গুড় (Gurr)', en: 'Gurr' },
+      { id: 'patali', bn: 'পাটালি গুড়', en: 'Patali Gur' },
+      { id: 'jhola', bn: 'ঝোলা গুড়', en: 'Jhola Gur' },
+      { id: 'danadar', bn: 'দানাদার গুড়', en: 'Danadar Gur' },
+      { id: 'combos', bn: 'গিফট কম্বো', en: 'Gift Combos' },
+      { id: 'honey', bn: 'খাঁটি মধু', en: 'Honey' },
+    ];
+
+    const FLAGS = [
+      { id: 'offer', bn: 'অফার আইটেম', en: 'Offered Items' },
+      { id: 'best', bn: 'বেস্ট সেলিং', en: 'Best Selling' },
+      { id: 'new', bn: 'নতুন আগমন', en: 'New Arrival' },
+      { id: 'gift', bn: 'গিফট প্যাক', en: 'Gift Pack' },
+    ];
+
+    const BRANDS = [
+      'Orégraam Reserve',
+      'Orégraam Heritage',
+      'Orégraam Apiaries',
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 'patali-1kg',
+        nameBn: 'খাঁটি পাটালি গুড় (১ কেজি)',
+        nameEn: 'Pure Patali Gur (1 kg)',
+        category: 'patali',
+        categories: ['all', 'gurr', 'patali'],
+        brand: 'Orégraam Heritage',
+        flags: ['offer', 'best'],
+        price: 475,
+        regularPrice: 650,
+        weightKg: 1,
+        badge: '-27%',
+        noteBn: '২ কেজি+ নিলে ৳৪৬০/কেজি',
+        noteEn: '৳460/kg for 2kg+',
+        image: 'https://placehold.co/400x320/146C2E/FFFFFF?text=Patali+Gur+1kg',
+      },
+      {
+        id: 'jhola-1kg',
+        nameBn: 'খাঁটি ঝোলা গুড় (১ কেজি জার)',
+        nameEn: 'Pure Jhola Gur (1 kg Jar)',
+        category: 'jhola',
+        categories: ['all', 'gurr', 'jhola'],
+        brand: 'Orégraam Reserve',
+        flags: ['offer', 'best'],
+        price: 475,
+        regularPrice: 650,
+        weightKg: 1,
+        badge: '-27%',
+        noteBn: '২ কেজি+ নিলে ৳৪৬০/কেজি',
+        noteEn: '৳460/kg for 2kg+',
+        image: 'https://placehold.co/400x320/0D4A1F/FFFFFF?text=Jhola+Gur+1kg',
+      },
+      {
+        id: 'danadar-1kg',
+        nameBn: 'দানাদার গুড় (১ কেজি প্যাক)',
+        nameEn: 'Danadar Gur (1 kg Pack)',
+        category: 'danadar',
+        categories: ['all', 'gurr', 'danadar'],
+        brand: 'Orégraam Heritage',
+        flags: ['offer', 'new'],
+        price: 475,
+        regularPrice: 650,
+        weightKg: 1,
+        badge: '-27%',
+        noteBn: '২ কেজি+ নিলে ৳৪৬০/কেজি',
+        noteEn: '৳460/kg for 2kg+',
+        image: 'https://placehold.co/400x320/7CB342/FFFFFF?text=Danadar+Gur+1kg',
+      },
+      {
+        id: 'gur-2kg-combo',
+        nameBn: 'গুড় অফার প্যাক (২ কেজি @ ৳৪৬০/কেজি)',
+        nameEn: 'Gur Offer Pack (2 kg @ ৳460/kg)',
+        category: 'combos',
+        categories: ['all', 'gurr', 'combos'],
+        brand: 'Orégraam Reserve',
+        flags: ['offer', 'best', 'gift'],
+        price: 920,
+        regularPrice: 1300,
+        weightKg: 2,
+        badge: 'Save ৳380',
+        noteBn: 'পাটালি/ঝোলা/দানাদার মিক্স',
+        noteEn: 'Mix Patali/Jhola/Danadar',
+        image: 'https://placehold.co/400x320/146C2E/EBF5DF?text=2kg+Offer+Pack',
+      },
+      {
+        id: 'gur-3kg-family',
+        nameBn: 'ফ্যামিলি গিফট কম্বো (৩ কেজি গুড়)',
+        nameEn: 'Family Gift Combo (3 kg Gur)',
+        category: 'combos',
+        categories: ['all', 'gurr', 'combos'],
+        brand: 'Orégraam Reserve',
+        flags: ['offer', 'gift'],
+        price: 1380,
+        regularPrice: 1950,
+        weightKg: 3,
+        badge: '3kg Offer',
+        noteBn: 'কুরিয়ারে বিশেষ ছাড় প্রযোজ্য',
+        noteEn: 'Special courier offer',
+        image: 'https://placehold.co/400x320/7CB342/0D4A1F?text=3kg+Family+Combo',
+      },
+      {
+        id: 'sundarban-honey-1kg',
+        nameBn: 'সুন্দরবনের খাঁটি মধু (১ কেজি)',
+        nameEn: 'Sundarban Raw Honey (1 kg)',
+        category: 'honey',
+        categories: ['all', 'honey'],
+        brand: 'Orégraam Apiaries',
+        flags: ['best', 'new'],
+        price: 1150,
+        regularPrice: 1350,
+        weightKg: 1,
+        badge: 'Pure',
+        noteBn: 'ল্যাব টেস্টেড প্রাকৃতিক মধু',
+        noteEn: 'Natural raw harvest',
+        image: 'https://placehold.co/400x320/0D4A1F/FACC15?text=Raw+Honey+1kg',
+      },
+      {
+        id: 'mustard-honey-500g',
+        nameBn: 'সরিষা ফুলের মধু (৫০০ গ্রাম)',
+        nameEn: 'Mustard Flower Honey (500g)',
+        category: 'honey',
+        categories: ['all', 'honey'],
+        brand: 'Orégraam Apiaries',
+        flags: ['new'],
+        price: 620,
+        regularPrice: 720,
+        weightKg: 0.5,
+        badge: 'New',
+        noteBn: 'শীতের সকালের জন্য আদর্শ',
+        noteEn: 'Ideal for winter mornings',
+        image: 'https://placehold.co/400x320/146C2E/FACC15?text=Mustard+Honey+500g',
+      },
+      {
+        id: 'royal-gift-box',
+        nameBn: 'ওরেগ্রাম প্রিমিয়াম গিফট বক্স',
+        nameEn: 'Orégraam Premium Gift Box',
+        category: 'combos',
+        categories: ['all', 'combos'],
+        brand: 'Orégraam Reserve',
+        flags: ['gift', 'best'],
+        price: 1650,
+        regularPrice: 1950,
+        weightKg: 2,
+        badge: 'Gift',
+        noteBn: 'আত্মীয়স্বজন গিফটের জন্য সেরা',
+        noteEn: 'Best for gifting',
+        image: 'https://placehold.co/400x320/7CB342/FFFFFF?text=Premium+Gift+Box',
+      },
+    ];
+
+    // =========================================================================
+    // Application State
+    // =========================================================================
+    const state = {
+      lang: 'bn',
+      category: 'all',
+      search: '',
+      flags: new Set(),
+      brands: new Set(),
+      maxPrice: 3000,
+      sort: 'default',
+      cart: JSON.parse(localStorage.getItem('oregraam_cart') || '[]'),
+      wishlist: new Set(JSON.parse(localStorage.getItem('oregraam_wishlist') || '[]')),
+    };
+
+    const I18N = {
+      bn: {
+        topPromo: 'অফার: ১ কেজি গুড় ৳৪৭৫ (রেগুলার ৳৬৫০) | ২ কেজি+ ৳৪৬০/কেজি',
+        courierRatesBtn: 'কুরিয়ার চার্জ ক্যালকুলেটর',
+        searchBtn: 'খুঁজুন',
+        trackOrder: 'ট্র্যাক অর্ডার',
+        wishlist: 'উইশলিস্ট',
+        cart: 'কার্ট',
+        home: 'হোম',
+        shopAll: 'সব পণ্য',
+        showingText: 'দেখানো হচ্ছে',
+        productsUnit: 'টি পণ্য',
+        limitedOffer: 'সীমিত সময়ের বিশেষ অফার',
+        heroTitle: 'খাঁটি পাটালি, ঝোলা ও দানাদার গুড় — সরাসরি উৎপাদক থেকে',
+        heroDesc: '১ কেজি অফার মূল্য ৳৪৭৫ (রেগুলার ৳৬৫০) • ২ কেজি বা তার বেশি প্রতি কেজি ৳৪৬০ • ৩ কেজি অর্ডারে বিশেষ কুরিয়ার ছাড়।',
+        calcCourierBtn: 'কুরিয়ার চার্জ হিসাব করুন',
+        filters: 'ফিল্টারসমূহ',
+        resetFilters: 'সব রিসেট',
+        productFlag: 'PRODUCT FLAG',
+        priceRange: 'PRICE RANGE',
+        brands: 'BRANDS',
+        courierQuickTitle: 'কুরিয়ার চার্জ (সংক্ষেপ)',
+        homeDelShort: 'হোম:',
+        pointDelShort: 'পয়েন্ট:',
+        sortBy: 'সাজান:',
+        sortDefault: 'ডিফল্ট',
+        sortLowHigh: 'দাম: কম থেকে বেশি',
+        sortHighLow: 'দাম: বেশি থেকে কম',
+        sortOffer: 'সেরা অফার',
+        noProducts: 'কোনো পণ্য পাওয়া যায়নি',
+        noProductsHint: 'অনুগ্রহ করে ফিল্টার বা সার্চ কিওয়ার্ড পরিবর্তন করুন।',
+        addToCart: 'কার্টে যোগ করুন',
+        yourCart: 'আপনার কার্ট',
+        zoneLabel: 'এলাকা',
+        modeLabel: 'ডেলিভারি মাধ্যম',
+        subtotalLabel: 'সাবটোটাল',
+        courierLabel: 'কুরিয়ার চার্জ',
+        totalLabel: 'সর্বমোট',
+        courierModalTitle: 'কুরিয়ার চার্জ ক্যালকুলেটর',
+        weightKg: 'ওজন (কেজি)',
+        estimatedCharge: 'আনুমানিক কুরিয়ার চার্জ',
+        footerTagline: 'বিশুদ্ধ কাঁচামাল, স্বাস্থ্যসম্মত প্যাকেজিং ও গুণগত মানে কোনো আপস নয়। Your Trust — Our Truth.',
+        contactHeading: 'যোগাযোগ ও ঠিকানা',
+        qualityNoteHeading: 'মূল্য ও মানের অঙ্গীকার',
+        qualityNote: 'বিশুদ্ধ কাঁচামাল, প্যাকেজিং ও যাতায়াতের খরচের ওপর ভিত্তি করে দাম কমবেশি হতে পারে; তবে গুণগত মানের ক্ষেত্রে কোনো আপস করা হয় না।',
+      },
+      en: {
+        topPromo: 'Offer: 1kg Gur ৳475 (Reg ৳650) | 2kg+ ৳460/kg',
+        courierRatesBtn: 'Courier Calculator',
+        searchBtn: 'Search',
+        trackOrder: 'Track Order',
+        wishlist: 'Wishlist',
+        cart: 'Cart',
+        home: 'Home',
+        shopAll: 'Shop',
+        showingText: 'Showing',
+        productsUnit: 'products',
+        limitedOffer: 'Limited Time Offer',
+        heroTitle: 'Pure Patali, Jhola & Danadar Gur — Direct from Source',
+        heroDesc: '1kg offer ৳475 (regular ৳650) • 2kg+ at ৳460/kg • Special 3kg courier offer rates.',
+        calcCourierBtn: 'Calculate Courier Fee',
+        filters: 'Filters',
+        resetFilters: 'Reset All',
+        productFlag: 'PRODUCT FLAG',
+        priceRange: 'PRICE RANGE',
+        brands: 'BRANDS',
+        courierQuickTitle: 'Courier Rates (Quick)',
+        homeDelShort: 'Home:',
+        pointDelShort: 'Point:',
+        sortBy: 'Sort By:',
+        sortDefault: 'Default Sorting',
+        sortLowHigh: 'Price: Low to High',
+        sortHighLow: 'Price: High to Low',
+        sortOffer: 'Best Offer',
+        noProducts: 'No products found',
+        noProductsHint: 'Try adjusting your filters or search keyword.',
+        addToCart: 'Add to Cart',
+        yourCart: 'Your Cart',
+        zoneLabel: 'Delivery Zone',
+        modeLabel: 'Delivery Mode',
+        subtotalLabel: 'Subtotal',
+        courierLabel: 'Courier Charge',
+        totalLabel: 'Grand Total',
+        courierModalTitle: 'Courier Charge Calculator',
+        weightKg: 'Weight (kg)',
+        estimatedCharge: 'Estimated Courier Charge',
+        footerTagline: 'Pure ingredients, hygienic packaging, zero compromise on quality. Your Trust — Our Truth.',
+        contactHeading: 'Contact & Address',
+        qualityNoteHeading: 'Pricing & Quality Note',
+        qualityNote: 'Prices may adjust based on raw materials, packaging, and transit costs—never by compromising quality.',
+      },
+    };
+
+    // =========================================================================
+    // Courier Charge Calculation Logic
+    // =========================================================================
+    function calculateCourierFee(weightKg, zone, mode) {
+      const w = Math.max(0, Number(weightKg) || 0);
+      if (w === 0) return { fee: 0, note: 'Cart is empty' };
+
+      const isDhaka = zone === 'dhaka';
+      const isHome = mode === 'home';
+
+      const base1to2 = isHome ? (isDhaka ? 60 : 90) : (isDhaka ? 50 : 80);
+      const offer3kg = isHome ? (isDhaka ? 40 : 60) : (isDhaka ? 30 : 50);
+      const extraPerKg = isHome ? 15 : 10;
+
+      if (w <= 2) {
+        return { fee: base1to2, note: `1-2 kg base rate` };
+      }
+      if (w <= 3) {
+        return { fee: offer3kg, note: `3 kg offer rate` };
+      }
+      const extraKg = Math.ceil(w - 3);
+      return {
+        fee: offer3kg + extraKg * extraPerKg,
+        note: `3 kg offer (৳${offer3kg}) + ${extraKg} kg × ৳${extraPerKg}`,
+      };
+    }
+
+    // =========================================================================
+    // Rendering Functions
+    // =========================================================================
+    function applyTranslations() {
+      const dict = I18N[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      renderCategories();
+      renderFlags();
+      renderBrands();
+      renderProducts();
+      renderCart();
+    }
+
+    function renderCategories() {
+      const nav = document.getElementById('categoryNav');
+      nav.innerHTML = CATEGORIES.map((cat) => {
+        const active = state.category === cat.id;
+        return `
+          <button
+            data-cat="${cat.id}"
+            class="cat-btn px-3 py-1.5 rounded-lg transition cursor-pointer ${
+              active ? 'bg-white text-forest font-bold shadow-xs' : 'hover:bg-white/15 text-white'
+            }"
+          >
+            ${state.lang === 'bn' ? cat.bn : cat.en}
+          </button>
+        `;
+      }).join('');
+
+      const activeCatObj = CATEGORIES.find((c) => c.id === state.category);
+      document.getElementById('breadcrumbCategory').textContent = activeCatObj
+        ? (state.lang === 'bn' ? activeCatObj.bn : activeCatObj.en)
+        : '';
+    }
+
+    function renderFlags() {
+      const wrap = document.getElementById('flagFilters');
+      wrap.innerHTML = FLAGS.map((flag) => {
+        const checked = state.flags.has(flag.id) ? 'checked' : '';
+        return `
+          <label class="flex items-center gap-2.5 cursor-pointer select-none text-slate-700 hover:text-forest">
+            <input type="checkbox" data-flag="${flag.id}" ${checked} class="flag-cb rounded border-slate-300 text-forest focus:ring-forest w-4 h-4" />
+            <span>${state.lang === 'bn' ? flag.bn : flag.en}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function renderBrands() {
+      const wrap = document.getElementById('brandFilters');
+      wrap.innerHTML = BRANDS.map((brand) => {
+        const checked = state.brands.has(brand) ? 'checked' : '';
+        return `
+          <label class="flex items-center gap-2.5 cursor-pointer select-none text-slate-700 hover:text-forest">
+            <input type="checkbox" data-brand="${brand}" ${checked} class="brand-cb rounded border-slate-300 text-forest focus:ring-forest w-4 h-4" />
+            <span>${brand}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function getFilteredProducts() {
+      let list = PRODUCTS.filter((p) => {
+        const matchCat = state.category === 'all' || p.categories.includes(state.category);
+        const matchPrice = p.price <= state.maxPrice;
+        const q = state.search.trim().toLowerCase();
+        const matchSearch =
+          !q ||
+          p.nameBn.toLowerCase().includes(q) ||
+          p.nameEn.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q);
+        const matchFlags =
+          state.flags.size === 0 || [...state.flags].every((f) => p.flags.includes(f));
+        const matchBrands = state.brands.size === 0 || state.brands.has(p.brand);
+        return matchCat && matchPrice && matchSearch && matchFlags && matchBrands;
+      });
+
+      if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      if (state.sort === 'discount') {
+        list.sort((a, b) => (b.regularPrice - b.price) - (a.regularPrice - a.price));
+      }
+      return list;
+    }
+
+    function renderProducts() {
+      const list = getFilteredProducts();
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+      document.getElementById('resultCount').textContent = list.length;
+
+      // Active filter chips
+      const chips = [];
+      if (state.search) chips.push(`"${state.search}"`);
+      state.flags.forEach((f) => chips.push(f));
+      state.brands.forEach((b) => chips.push(b));
+      if (state.maxPrice < 3000) chips.push(`≤ ৳${state.maxPrice}`);
+      document.getElementById('activeFilterChips').innerHTML = chips
+        .map((c) => `<span class="bg-leafLight text-forest font-semibold px-2.5 py-1 rounded-full">${c}</span>`)
+        .join('');
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      const dict = I18N[state.lang];
+      grid.innerHTML = list
+        .map((p) => {
+          const wished = state.wishlist.has(p.id);
+          return `
+            <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition group">
+              <div>
+                <div class="relative bg-slate-100 aspect-[4/3] overflow-hidden">
+                  <img
+                    src="${p.image}"
+                    alt="${state.lang === 'bn' ? p.nameBn : p.nameEn}"
+                    onerror="this.src='https://placehold.co/400x320/146C2E/FFFFFF?text=Oregraam';"
+                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                  />
+                  <span class="absolute top-2.5 left-2.5 bg-forest text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                    ${p.badge}
+                  </span>
+                  <button
+                    data-wish="${p.id}"
+                    class="wish-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-xs cursor-pointer"
+                    aria-label="Wishlist"
+                  >
+                    <span class="${wished ? 'text-rose-600' : 'text-slate-400'} text-base">${wished ? '♥' : '♡'}</span>
+                  </button>
+                </div>
+
+                <div class="p-3.5 space-y-1.5">
+                  <div class="text-[11px] font-medium text-slate-400">${p.brand}</div>
+                  <h3 class="font-bold text-slate-900 text-sm leading-snug line-clamp-2 min-h-[2.5rem]">
+                    ${state.lang === 'bn' ? p.nameBn : p.nameEn}
+                  </h3>
+                  <div class="flex items-baseline gap-2 pt-1">
+                    <span class="text-lg font-extrabold text-forest">৳${p.price.toLocaleString()}</span>
+                    <span class="text-xs text-slate-400 line-through">৳${p.regularPrice.toLocaleString()}</span>
+                  </div>
+                  <div class="text-[11px] font-semibold text-leaf">${state.lang === 'bn' ? p.noteBn : p.noteEn}</div>
+                </div>
+              </div>
+
+              <div class="px-3.5 pb-3.5">
+                <button
+                  data-add="${p.id}"
+                  class="add-cart-btn w-full bg-forest hover:bg-forestDark text-white font-semibold text-sm py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <span>🛒</span>
+                  <span>${dict.addToCart}</span>
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function savePersist() {
+      localStorage.setItem('oregraam_cart', JSON.stringify(state.cart));
+      localStorage.setItem('oregraam_wishlist', JSON.stringify([...state.wishlist]));
+    }
+
+    function renderCart() {
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalWeight = state.cart.reduce((sum, item) => sum + item.weightKg * item.qty, 0);
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById('cartCountBadge').textContent = totalQty;
+      document.getElementById('wishlistCount').textContent = state.wishlist.size;
+
+      const zone = document.getElementById('cartZone').value;
+      const mode = document.getElementById('cartMode').value;
+      const courier = calculateCourierFee(totalWeight, zone, mode);
+      const grandTotal = subtotal + courier.fee;
+
+      document.getElementById('cartSubtotal').textContent = `৳${subtotal.toLocaleString()}`;
+      document.getElementById('cartCourierFee').textContent = `৳${courier.fee.toLocaleString()}`;
+      document.getElementById('cartGrandTotal').textContent = `৳${grandTotal.toLocaleString()}`;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (state.cart.length === 0) {
+        container.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm">আপনার কার্ট খালি। পণ্য যোগ করুন।</div>`;
+      } else {
+        container.innerHTML = state.cart
+          .map(
+            (item) => `
+              <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-xl p-3">
+                <img src="${item.image}" alt="${item.nameBn}" class="w-14 h-14 rounded-lg object-cover bg-slate-100" />
+                <div class="flex-1 min-w-0">
+                  <div class="font-bold text-sm text-slate-900 truncate">${state.lang === 'bn' ? item.nameBn : item.nameEn}</div>
+                  <div class="text-xs text-forest font-semibold">৳${(item.price * item.qty).toLocaleString()} (${(item.weightKg * item.qty)} kg)</div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button data-dec="${item.id}" class="cart-dec w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">-</button>
+                  <span class="w-6 text-center text-sm font-bold">${item.qty}</span>
+                  <button data-inc="${item.id}" class="cart-inc w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">+</button>
+                </div>
+              </div>
+            `
+          )
+          .join('');
+      }
+
+      // Build WhatsApp order message
+      const lines = [
+        'Assalamu Alaikum Orégraam, I want to place an order:',
+        ...state.cart.map((i) => `- ${i.nameEn} x${i.qty} = ৳${i.price * i.qty}`),
+        `Weight: ${totalWeight} kg`,
+        `Delivery: ${zone} (${mode}) - Courier: ৳${courier.fee}`,
+        `Total: ৳${grandTotal}`,
+      ];
+      const waUrl = `https://wa.me/8801311161446?text=${encodeURIComponent(lines.join('\n'))}`;
+      document.getElementById('whatsappCheckoutBtn').href = waUrl;
+      document.getElementById('heroWhatsappLink').href = `https://wa.me/8801311161446?text=${encodeURIComponent('Assalamu Alaikum Orégraam, please share the Gur offer details.')}`;
+      document.getElementById('footerWhatsappLink').href = document.getElementById('heroWhatsappLink').href;
+    }
+
+    function updateCourierModal() {
+      const w = Number(document.getElementById('calcWeight').value) || 0;
+      const z = document.getElementById('calcZone').value;
+      const m = document.getElementById('calcMode').value;
+      const res = calculateCourierFee(w, z, m);
+      document.getElementById('calcResult').textContent = `৳${res.fee.toLocaleString()}`;
+      document.getElementById('calcBreakdown').textContent = res.note;
+    }
+
+    // =========================================================================
+    // Event Listeners
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+      // Language toggle
+      document.getElementById('langToggle').addEventListener('click', () => {
+        state.lang = state.lang === 'bn' ? 'en' : 'bn';
+        applyTranslations();
+      });
+
+      // Category clicks
+      document.getElementById('categoryNav').addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-btn');
+        if (!btn) return;
+        state.category = btn.getAttribute('data-cat');
+        renderCategories();
+        renderProducts();
+      });
+
+      // Search
+      const syncSearch = (val) => {
+        state.search = val;
+        document.getElementById('searchInput').value = val;
+        document.getElementById('mobileSearchInput').value = val;
+        renderProducts();
+      };
+      document.getElementById('searchBtn').addEventListener('click', () => syncSearch(document.getElementById('searchInput').value));
+      document.getElementById('mobileSearchBtn').addEventListener('click', () => syncSearch(document.getElementById('mobileSearchInput').value));
+      document.getElementById('searchInput').addEventListener('input', (e) => syncSearch(e.target.value));
+      document.getElementById('mobileSearchInput').addEventListener('input', (e) => syncSearch(e.target.value));
+
+      // Flag & Brand checkboxes
+      document.getElementById('flagFilters').addEventListener('change', (e) => {
+        const cb = e.target.closest('.flag-cb');
+        if (!cb) return;
+        const flag = cb.getAttribute('data-flag');
+        cb.checked ? state.flags.add(flag) : state.flags.delete(flag);
+        renderProducts();
+      });
+
+      document.getElementById('brandFilters').addEventListener('change', (e) => {
+        const cb = e.target.closest('.brand-cb');
+        if (!cb) return;
+        const brand = cb.getAttribute('data-brand');
+        cb.checked ? state.brands.add(brand) : state.brands.delete(brand);
+        renderProducts();
+      });
+
+      // Price slider
+      const slider = document.getElementById('priceRangeSlider');
+      slider.addEventListener('input', (e) => {
+        state.maxPrice = Number(e.target.value);
+        document.getElementById('priceRangeLabel').textContent = `৳0 - ৳${state.maxPrice.toLocaleString()}`;
+        renderProducts();
+      });
+
+      // Sort
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderProducts();
+      });
+
+      // Reset filters
+      const resetAll = () => {
+        state.category = 'all';
+        state.search = '';
+        state.flags.clear();
+        state.brands.clear();
+        state.maxPrice = 3000;
+        state.sort = 'default';
+        slider.value = 3000;
+        document.getElementById('priceRangeLabel').textContent = '৳0 - ৳3,000';
+        document.getElementById('sortSelect').value = 'default';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('mobileSearchInput').value = '';
+        applyTranslations();
+      };
+      document.getElementById('clearFiltersBtn').addEventListener('click', resetAll);
+      document.getElementById('clearFiltersBtnMobile').addEventListener('click', resetAll);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAll);
+      document.getElementById('resetHomeBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        resetAll();
+      });
+
+      // Mobile sidebar toggle
+      document.getElementById('mobileFilterToggle').addEventListener('click', () => {
+        document.getElementById('filterSidebar').classList.toggle('hidden');
+      });
+
+      // Product grid actions (Add to cart & Wishlist)
+      document.getElementById('productGrid').addEventListener('click', (e) => {
+        const addBtn = e.target.closest('.add-cart-btn');
+        if (addBtn) {
+          const id = addBtn.getAttribute('data-add');
+          const prod = PRODUCTS.find((p) => p.id === id);
+          if (!prod) return;
+          const existing = state.cart.find((c) => c.id === id);
+          if (existing) existing.qty += 1;
+          else state.cart.push({ ...prod, qty: 1 });
+          savePersist();
+          renderCart();
+          openCart();
+          return;
+        }
+
+        const wishBtn = e.target.closest('.wish-btn');
+        if (wishBtn) {
+          const id = wishBtn.getAttribute('data-wish');
+          state.wishlist.has(id) ? state.wishlist.delete(id) : state.wishlist.add(id);
+          savePersist();
+          renderProducts();
+          renderCart();
+        }
+      });
+
+      // Cart drawer controls
+      const cartDrawer = document.getElementById('cartDrawer');
+      const openCart = () => cartDrawer.classList.remove('hidden');
+      const closeCart = () => cartDrawer.classList.add('hidden');
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+      document.getElementById('cartItemsContainer').addEventListener('click', (e) => {
+        const inc = e.target.closest('.cart-inc');
+        const dec = e.target.closest('.cart-dec');
+        if (inc) {
+          const id = inc.getAttribute('data-inc');
+          const item = state.cart.find((c) => c.id === id);
+          if (item) item.qty += 1;
+        }
+        if (dec) {
+          const id = dec.getAttribute('data-dec');
+          const idx = state.cart.findIndex((c) => c.id === id);
+          if (idx > -1) {
+            state.cart[idx].qty -= 1;
+            if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+          }
+        }
+        savePersist();
+        renderCart();
+      });
+
+      document.getElementById('cartZone').addEventListener('change', renderCart);
+      document.getElementById('cartMode').addEventListener('change', renderCart);
+
+      // Courier modal
+      const courierModal = document.getElementById('courierModal');
+      const openCourier = () => {
+        updateCourierModal();
+        courierModal.classList.remove('hidden');
+        courierModal.classList.add('flex');
+      };
+      const closeCourier = () => {
+        courierModal.classList.add('hidden');
+        courierModal.classList.remove('flex');
+      };
+      ['openCourierBtnTop', 'openCourierBtnHero'].forEach((id) =>
+        document.getElementById(id).addEventListener('click', openCourier)
+      );
+      document.getElementById('closeCourierBtn').addEventListener('click', closeCourier);
+      document.getElementById('courierBackdrop').addEventListener('click', closeCourier);
+      ['calcWeight', 'calcZone', 'calcMode'].forEach((id) =>
+        document.getElementById(id).addEventListener('input', updateCourierModal)
+      );
+
+      // Track order modal
+      const infoModal = document.getElementById('infoModal');
+      document.getElementById('trackOrderBtn').addEventListener('click', () => {
+        document.getElementById('infoModalTitle').textContent = 'Track Order / অর্ডার ট্র্যাকিং';
+        document.getElementById('infoModalBody').textContent =
+          'অর্ডার স্ট্যাটাস জানতে আপনার অর্ডার নম্বরসহ 01311-161446 নম্বরে কল বা WhatsApp করুন (R-04, B-F, Mirpur-1, Dhaka-1216)।';
+        infoModal.classList.remove('hidden');
+        infoModal.classList.add('flex');
+      });
+      document.getElementById('closeInfoBtn').addEventListener('click', () => {
+        infoModal.classList.add('hidden');
+        infoModal.classList.remove('flex');
+      });
+      document.getElementById('infoBackdrop').addEventListener('click', () => {
+        infoModal.classList.add('hidden');
+        infoModal.classList.remove('flex');
+      });
+
+      // Wishlist button feedback
+      document.getElementById('wishlistBtn').addEventListener('click', () => {
+        document.getElementById('infoModalTitle').textContent = 'Wishlist / উইশলিস্ট';
+        document.getElementById('infoModalBody').textContent =
+          `আপনার উইশলিস্টে বর্তমানে ${state.wishlist.size}টি পণ্য সংরক্ষিত আছে।`;
+        infoModal.classList.remove('hidden');
+        infoModal.classList.add('flex');
+      });
+
+      // Initial render
+      applyTranslations();
+    });
+  </script>
+</body>
+</html>
